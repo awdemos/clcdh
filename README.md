@@ -212,6 +212,34 @@ Default output filenames in the current working directory (all gitignored):
 
 No GitHub Actions workflows are included. Local checks above are the standard verification path.
 
+## Prior work, references, and originality
+
+What is borrowed from established prior work (mechanisms and mathematics, cited above where relevant):
+
+- **Painlevé-Gullstrand / river-model advection of light cones**: our packet transport law `v = c*u + v_flow` capped at lattice speed is an analog of outgoing and ingoing null velocities in Painlevé-Gullstrand coordinates, where flow speed relative to `c` sets an horizon at `v_flow = c`. Cite Hamilton and Lisle (2008).
+- **Analog event horizons in fluid flow**: treating horizons as surfaces where medium flow exceeds signal propagation speed comes from Unruh's acoustic black-hole idea and the broader analogue gravity program (Unruh 1981; Barceló, Liberati, and Visser 2005).
+- **Phase synchronization and delayed coupling**: local oscillator phases with Kuramoto neighbor coupling and packet-phase PLL pull draw on Kuramoto (1984), with delay-induced phase lag and lock degradation studied in delayed Kuramoto models (Yeung and Strogatz 1999).
+- **Light-signal clock synchronization and light-time lag**: causal message delays and synchronization failure due to light travel time follow the classic Einstein light-signal synchronization problem (Einstein 1905).
+- **Compute density and operation rate**: scaling local clock frequency with local intelligence density `omega(I)` is a toy analogy inspired by physical limits relating energy density to operation rate (Landauer 1961; Lloyd 2000). Those physical bounds apply to quantum/thermodynamic degrees of freedom, not directly to a lattice game, and we do not claim quantitative fidelity to them.
+
+What is original to this repository:
+
+- The specific composite algorithm CLCDH (local Jacobi intelligence and potential fields coupled to capped advective packet transport, regional density-triggered hub nucleation on a fixed lattice, local top-two packet-credit domain ownership, and measured `R_H` / `M(<R_H)` diagnostic definitions) was designed here and is not copied from a published model.
+- All source code in this repository (grid engine, packet transport, horizon diagnostics, PNG encoder, CSV and report tooling, and falsifiable tests) was written here.
+
+Provenance note: the research direction and five-round adversarial prompt came from the user; implementation and iterative refinement were performed with an LLM coding assistant, including multi-round adversarial model critiques. Validation claims in this README are backed by automated tests rather than by the review narrative itself. Speculative non-peer-reviewed essays elsewhere on the web discuss Schwarzschild-like bounds on computation or AGI, but this code does not derive from them.
+
+### References
+
+1. A. J. S. Hamilton and J. P. Lisle, "The river model of black holes", *American Journal of Physics* 76(6), 519-532 (2008). https://doi.org/10.1119/1.2830526
+2. W. G. Unruh, "Experimental Black-Hole Evaporation?", *Physical Review Letters* 46(21), 1351-1353 (1981). https://doi.org/10.1103/PhysRevLett.46.1351
+3. C. Barceló, S. Liberati, M. Visser, "Analogue Gravity", *Living Reviews in Relativity* 8, 12 (2005). https://doi.org/10.12942/lrr-2005-12
+4. Y. Kuramoto, *Chemical Oscillations, Waves, and Turbulence*, Springer Series in Synergetics (Springer, 1984). https://doi.org/10.1007/978-3-642-69689-3
+5. M. K. S. Yeung and S. H. Strogatz, "Time Delay in the Kuramoto Model of Coupled Oscillators", *Physical Review Letters* 82(3), 648-651 (1999). https://doi.org/10.1103/PhysRevLett.82.648
+6. A. Einstein, "Zur Elektrodynamik bewegter Körper", *Annalen der Physik* 322(10), 891-921 (1905). https://doi.org/10.1002/andp.19053221004
+7. S. Lloyd, "Ultimate physical limits to computation", *Nature* 406(6799), 1047-1054 (2000). https://doi.org/10.1038/35023282
+8. R. Landauer, "Irreversibility and Heat Generation in the Computing Process", *IBM Journal of Research and Development* 5(3), 183-191 (1961). https://doi.org/10.1147/rd.53.0183
+
 ## License
 
 MIT, see `LICENSE`.

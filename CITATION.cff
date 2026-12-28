@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "CLCDH: Causal Light-Cone Density Grid with Effective Horizon Detection"
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+authors:
+  - given-names: Andrew
+    family-names: White
+license: MIT
+version: 0.1.0
+repository-code: https://github.com/awdemos/clcdh
+keywords:
+  - analog gravity
+  - light-cone causality
+  - Kuramoto synchronization
+  - event horizons
+  - complex systems
