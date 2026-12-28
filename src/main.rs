@@ -11,6 +11,7 @@ struct Cli {
     hub_csv: Option<String>,
     radial_csv: Option<String>,
     snap_dir: Option<String>,
+    snap_step: u64,
 }
 
 impl Default for Cli {
@@ -22,6 +23,7 @@ impl Default for Cli {
             hub_csv: Some("clcdh_hubs.csv".to_string()),
             radial_csv: Some("clcdh_radial.csv".to_string()),
             snap_dir: None,
+            snap_step: 10,
         }
     }
 }
@@ -68,7 +70,8 @@ fn help_text() -> String {
         "  --csv PATH            time series CSV [default: clcdh_timeseries.csv]".to_string(),
         "  --hub-csv PATH        per-hub CSV [default: clcdh_hubs.csv]".to_string(),
         "  --radial-csv PATH     radial profile CSV [default: clcdh_radial.csv]".to_string(),
-        "  --snap-dir DIR        also write 2-panel PNG frames every 10 ticks into DIR".to_string(),
+        "  --snap-dir DIR        also write 2-panel PNG frames into DIR".to_string(),
+        format!("  --snap-step N         tick interval between snapshot frames [default: {}]", Cli::default().snap_step),
         "  --no-output           write no files".to_string(),
         "  -h, --help            show this help and exit".to_string(),
     ];
@@ -127,6 +130,7 @@ fn parse_args() -> Result<Option<Cli>, String> {
             "--hub-csv" => cli.hub_csv = Some(next_val(&mut args, "--hub-csv")?),
             "--radial-csv" => cli.radial_csv = Some(next_val(&mut args, "--radial-csv")?),
             "--snap-dir" => cli.snap_dir = Some(next_val(&mut args, "--snap-dir")?),
+            "--snap-step" => cli.snap_step = next_val(&mut args, "--snap-step")?,
             "--no-output" => {
                 cli.out_png = None;
                 cli.csv = None;
@@ -137,6 +141,9 @@ fn parse_args() -> Result<Option<Cli>, String> {
         }
     }
     cli.cfg.validate()?;
+    if cli.snap_step == 0 {
+        return Err("--snap-step must be > 0".into());
+    }
     Ok(Some(cli))
 }
 
@@ -328,7 +335,7 @@ fn run() -> Result<(), String> {
 
     for _ in 0..cfg.ticks {
         sim.step();
-        if sim.tick % 10 == 0 || sim.tick == cfg.ticks {
+        if sim.tick % 10 == 0 || sim.tick % cli.snap_step == 0 || sim.tick == cfg.ticks {
             sim.refresh_diagnostics();
             let s = sim.stats();
             say(&format_report(&sim, &s))?;
