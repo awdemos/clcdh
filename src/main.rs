@@ -10,6 +10,7 @@ struct Cli {
     csv: Option<String>,
     hub_csv: Option<String>,
     radial_csv: Option<String>,
+    snap_dir: Option<String>,
 }
 
 impl Default for Cli {
@@ -20,6 +21,7 @@ impl Default for Cli {
             csv: Some("clcdh_timeseries.csv".to_string()),
             hub_csv: Some("clcdh_hubs.csv".to_string()),
             radial_csv: Some("clcdh_radial.csv".to_string()),
+            snap_dir: None,
         }
     }
 }
@@ -66,6 +68,7 @@ fn help_text() -> String {
         "  --csv PATH            time series CSV [default: clcdh_timeseries.csv]".to_string(),
         "  --hub-csv PATH        per-hub CSV [default: clcdh_hubs.csv]".to_string(),
         "  --radial-csv PATH     radial profile CSV [default: clcdh_radial.csv]".to_string(),
+        "  --snap-dir DIR        also write 2-panel PNG frames every 10 ticks into DIR".to_string(),
         "  --no-output           write no files".to_string(),
         "  -h, --help            show this help and exit".to_string(),
     ];
@@ -123,6 +126,7 @@ fn parse_args() -> Result<Option<Cli>, String> {
             "--csv" => cli.csv = Some(next_val(&mut args, "--csv")?),
             "--hub-csv" => cli.hub_csv = Some(next_val(&mut args, "--hub-csv")?),
             "--radial-csv" => cli.radial_csv = Some(next_val(&mut args, "--radial-csv")?),
+            "--snap-dir" => cli.snap_dir = Some(next_val(&mut args, "--snap-dir")?),
             "--no-output" => {
                 cli.out_png = None;
                 cli.csv = None;
@@ -308,9 +312,17 @@ fn run() -> Result<(), String> {
     let mut times = Vec::new();
     let mut hub_rows = Vec::new();
 
+    if let Some(dir) = &cli.snap_dir {
+        std::fs::create_dir_all(dir).map_err(|e| format!("create {dir}: {e}"))?;
+    }
+
     sim.refresh_diagnostics();
     let s0 = sim.stats();
     say(&format_report(&sim, &s0))?;
+    if let Some(dir) = &cli.snap_dir {
+        let p = format!("{dir}/frame_{:04}.png", sim.tick);
+        render_png(&sim, &p).map_err(|e| format!("write {p}: {e}"))?;
+    }
     times.push((sim.tick, s0));
     hub_rows.push((sim.tick, sim.hubs.clone()));
 
@@ -320,6 +332,10 @@ fn run() -> Result<(), String> {
             sim.refresh_diagnostics();
             let s = sim.stats();
             say(&format_report(&sim, &s))?;
+            if let Some(dir) = &cli.snap_dir {
+                let p = format!("{dir}/frame_{:04}.png", sim.tick);
+                render_png(&sim, &p).map_err(|e| format!("write {p}: {e}"))?;
+            }
             times.push((sim.tick, s));
             hub_rows.push((sim.tick, sim.hubs.clone()));
         }
