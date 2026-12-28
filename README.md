@@ -240,6 +240,11 @@ Provenance note: the research direction and five-round adversarial prompt came f
 7. S. Lloyd, "Ultimate physical limits to computation", *Nature* 406(6799), 1047-1054 (2000). https://doi.org/10.1038/35023282
 8. R. Landauer, "Irreversibility and Heat Generation in the Computing Process", *IBM Journal of Research and Development* 5(3), 183-191 (1961). https://doi.org/10.1147/rd.53.0183
 
+## Companion essay and live demo
+
+- Read the essay with an embedded interactive simulation timeline: [How to Search for ET AI at the Speed of Light](https://awdemos.github.io/clcdh/)
+- Open the full interactive simulation dashboard: [clcdh simulation dashboard](https://awdemos.github.io/clcdh/simulation.html)
+
 ## License
 
 MIT, see `LICENSE`.

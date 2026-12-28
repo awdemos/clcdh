@@ -9,6 +9,7 @@ readme = "README.md"
 repository = "https://github.com/awdemos/clcdh"
 keywords = ["simulation", "causality", "analog-gravity", "light-cone", "complex-systems"]
 categories = ["simulation", "science"]
+exclude = ["docs/**"]
 
 [dependencies]
 
