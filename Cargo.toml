@@ -1,0 +1,16 @@
+[package]
+name = "clcdh"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Causal light-cone intelligence grid with analog event horizons and retarded clock synchronization"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/awdemos/clcdh"
+keywords = ["simulation", "causality", "analog-gravity", "light-cone", "complex-systems"]
+categories = ["simulation", "science"]
+
+[dependencies]
+
+[profile.release]
+lto = "thin"
