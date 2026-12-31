@@ -1,5 +1,7 @@
 # CLCDH: Causal Light-Cone Density Grid with Effective Horizon Detection
 
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/awdemos)
+
 A zero-dependency Rust simulation (`std` only, no `unsafe`) of intelligence density spreading on a 3D lattice under strict light-cone causality, with analog (Painlevé-Gullstrand style) event horizons driven by a retarded potential field and measured clock-phase synchronization.
 
 CLCDH models "intelligence" as a lattice field `I(x,t)` sourced and amplified at localized hubs, transported by moving signal packets, and shaped by an advective flow field derived from a retarded potential. Compact hubs can form closed surfaces where local inward flow speed reaches or exceeds light speed, so outgoing packets cannot cross outward while incoming packets can enter.
